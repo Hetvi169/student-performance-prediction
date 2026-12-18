@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import csrf_field %}
+{% block title %}{{ titles[role] if role else 'User' }} Login{% endblock %}
+{% block auth %}
+{% set label = titles[role] if role else 'User' %}
+{% set icons = {'admin':'shield-lock','teacher':'person-badge','student':'person-workspace'} %}
+<div class="card auth-card"><div class="card-body p-4">
+  <a class="small text-decoration-none" href="{{ url_for('main.home') }}"><i class="bi bi-arrow-left"></i> Back to home</a>
+  <div class="text-center mb-3">
+    <i class="bi bi-{{ icons[role] if role else 'mortarboard-fill' }} display-5 text-primary"></i>
+    <h4 class="mt-2 mb-0">{{ label }} Login</h4>
+    <small class="text-muted">Please sign in to continue</small>
+  </div>
+  <form method="post" novalidate>
+    {{ csrf_field() }}
+    <div class="mb-3"><label class="form-label" for="username">{{ 'Student ID' if role == 'student' else 'Username' }}</label>
+      <input class="form-control" id="username" name="username" value="{{ request.form.get('username','') }}" required autofocus></div>
+    <div class="mb-3"><label class="form-label" for="password">Password</label>
+      <input class="form-control" type="password" id="password" name="password" required></div>
+    <button class="btn btn-primary w-100" type="submit">Login as {{ label }}</button>
+  </form>
+  <hr>
+  <div class="text-center small">
+    {% for key, title in titles.items() if key != role %}<a class="mx-1" href="{{ url_for('auth.login', role=key) }}">{{ title }} login</a>{% endfor %}
+    {% if role in (none, 'teacher') %}<div class="mt-2">New teacher? <a href="{{ url_for('auth.register') }}">Register here</a> (admin approval needed)</div>{% endif %}
+  </div>
+</div></div>
+{% endblock %}

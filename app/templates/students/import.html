@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import csrf_field %}
+{% block title %}Import Students{% endblock %}
+{% block content %}
+<h3 class="page-title">Import Students from CSV</h3>
+<div class="row g-3"><div class="col-lg-6"><div class="card"><div class="card-body">
+<form method="post" enctype="multipart/form-data">{{ csrf_field() }}
+  <div class="mb-3"><label class="form-label">CSV file</label><input class="form-control" type="file" name="file" accept=".csv" required></div>
+  <div class="mb-3"><label class="form-label">Initial password for imported students</label><input class="form-control" type="password" name="default_password" required>
+    <div class="form-text">Students should change it after first login.</div></div>
+  <button class="btn btn-primary">Import</button></form></div></div>
+  {% if report %}<div class="alert alert-info mt-3"><strong>{{ report.added }}</strong> students added, <strong>{{ report.skipped|length }}</strong> rows skipped.
+    {% if report.skipped %}<ul class="mb-0 mt-2 small">{% for s in report.skipped[:30] %}<li>{{ s }}</li>{% endfor %}</ul>{% endif %}</div>{% endif %}</div>
+<div class="col-lg-6"><div class="card"><div class="card-header">Expected format</div><div class="card-body small">
+<p>Required columns: <code>student_code, full_name, email, department, semester, academic_year</code><br>
+Optional: <code>course, class_name, division</code></p>
+<pre class="bg-light p-2 rounded">student_code,full_name,email,course,department,semester,academic_year,class_name,division
+S1001,Riya Patel,riya@example.com,BCA,Computer Applications,6,2025-26,BCA Sem 6,A</pre></div></div></div></div>
+{% endblock %}

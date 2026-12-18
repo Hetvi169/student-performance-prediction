@@ -1,0 +1,38 @@
+{% extends "public/base_public.html" %}
+{% block title %}About Us{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container"><h1 class="fw-bold text-white">About Us</h1>
+  <p class="text-white-50 mb-0">Helping teachers and students understand academic progress early.</p></div></section>
+<section class="py-5"><div class="container">
+  <div class="row g-4">
+    <div class="col-lg-7 reveal reveal-left">
+      <h3>Our mission</h3>
+      <p>Many students struggle quietly until the final examination. The Student Performance Prediction System brings attendance, internal marks,
+        assignments, practicals and study habits together, and uses machine learning to give an early, data-driven <strong>estimate</strong> of expected final marks.</p>
+      <p>The goal is support, not judgement: every recommendation explains the academic indicator behind it, and every prediction is clearly labelled as an estimate.</p>
+      <h3 class="mt-4">What the system does</h3>
+      <ul class="check-list">
+        <li>Stores student and academic records securely with role-based access.</li>
+        <li>Trains and compares Linear Regression, Decision Tree and Random Forest models.</li>
+        <li>Predicts final exam marks and classifies them into configurable performance categories.</li>
+        <li>Suggests constructive study actions and highlights students who may need extra support.</li>
+        <li>Creates charts and PDF/CSV reports for students, classes and semesters.</li>
+      </ul>
+      <h3 class="mt-4">Responsible use</h3>
+      <p>Only academic indicators are used by the model &mdash; never names, IDs, emails or personal characteristics. Predictions must not be the only basis for any decision about a student.</p>
+    </div>
+    <div class="col-lg-5 reveal reveal-right" style="--d:.15s">
+      <div class="card h-100"><div class="card-body p-4">
+        <h5 class="mb-3">Technology</h5>
+        <div class="d-flex flex-wrap gap-2 mb-4">
+          {% for t in ['Python','Flask','scikit-learn','Pandas','MySQL','SQLAlchemy','Bootstrap 5','Chart.js','ReportLab'] %}<span class="badge rounded-pill text-bg-light border tech-badge">{{ t }}</span>{% endfor %}
+        </div>
+        <h5 class="mb-2">Developed by</h5>
+        <p class="mb-1"><i class="bi bi-person-circle"></i> {{ site.developer }}</p>
+        <p class="mb-3"><i class="bi bi-building"></i> {{ site.college }}</p>
+        <p class="small text-muted mb-0">BCA internship &amp; academic project.</p>
+      </div></div>
+    </div>
+  </div>
+</div></section>
+{% endblock %}

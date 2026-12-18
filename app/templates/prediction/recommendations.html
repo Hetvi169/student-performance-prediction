@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Recommendations{% endblock %}
+{% block content %}
+<h3 class="page-title">Study Recommendations</h3>
+{% if students %}
+<form method="get" class="row g-2 mb-3"><div class="col-md-5"><select class="form-select" name="student_id" onchange="this.form.submit()">
+  <option value="">- choose a student -</option>
+  {% for s in students %}<option value="{{ s.id }}" {{ 'selected' if student and student.id == s.id }}>{{ s.full_name }} ({{ s.student_code }})</option>{% endfor %}</select></div></form>
+{% endif %}
+{% if student %}
+<div class="card"><div class="card-header">{{ student.full_name }}{% if source %} <small class="text-muted">- based on {{ source }}</small>{% endif %}</div><div class="card-body">
+  {% for r in recs %}<div class="d-flex gap-2 mb-3"><span class="badge text-bg-{{ {'high':'danger','medium':'warning','info':'success'}.get(r.severity if r.severity is defined else r['severity'],'secondary') }} align-self-start">{{ r.indicator if r.indicator is defined else r['indicator'] }}</span>
+    <div>{{ r.message if r.message is defined else r['message'] }}</div></div>
+  {% else %}<p class="text-muted mb-0">No data yet. Add an academic record or make a prediction first.</p>{% endfor %}
+  <p class="small text-muted mb-0">Each suggestion names the academic indicator that triggered it. These are study tips only, not medical, psychological or definitive judgments about the student.</p>
+</div></div>
+{% else %}<div class="alert alert-info">Choose a student to see recommendations.</div>{% endif %}
+{% endblock %}

@@ -1,0 +1,137 @@
+{% extends "public/base_public.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-bg" aria-hidden="true"><img src="{{ url_for('static', filename='images/hero-study.svg') }}" alt=""></div>
+  <div class="hero-shade" aria-hidden="true"></div>
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-7">
+        <span class="badge rounded-pill text-bg-warning mb-3"><i class="bi bi-stars"></i> Machine Learning for Education</span>
+        <h1 class="display-4 fw-bold text-white hero-title"><span class="w" style="--d:.05s">Understand</span> <span class="w" style="--d:.16s">student</span> <span class="w" style="--d:.27s">performance</span> <span class="w grad-text" style="--d:.38s">before</span> <span class="w" style="--d:.49s">the</span> <span class="w" style="--d:.60s">exam.</span></h1>
+        <p class="lead text-white-50 mt-3">Track attendance, internal marks and study habits, get an ML-based estimate of final exam marks,
+          and receive clear study suggestions &mdash; all in one simple dashboard for admins, teachers and students.</p>
+        <div class="d-flex flex-wrap gap-2 mt-4">
+          {% if current_user.is_authenticated %}
+          <a class="btn btn-warning btn-lg" href="{{ url_for('auth.dashboard') }}"><i class="bi bi-speedometer2"></i> Go to my dashboard</a>
+          {% else %}
+          <a class="btn btn-warning btn-lg" href="{{ url_for('auth.login', role='student') }}"><i class="bi bi-box-arrow-in-right"></i> Get started</a>
+          {% endif %}
+          <a class="btn btn-outline-light btn-lg" href="{{ url_for('main.about') }}"><i class="bi bi-info-circle"></i> Learn more</a>
+        </div>
+      </div>
+      <div class="col-lg-5 d-none d-lg-block">
+        <div class="hero-card">
+          <div class="d-flex justify-content-between align-items-center mb-2"><strong>Sample prediction</strong><span class="badge text-bg-primary">Very Good</span></div>
+          <div class="hero-score"><span data-count="78">0</span><small>/100</small></div>
+          <div class="small text-muted mb-3">Estimated final exam marks (illustration only)</div>
+          <div class="hero-bar"><span style="width:82%"></span></div><div class="small mt-1">Attendance</div>
+          <div class="hero-bar"><span class="amber" style="width:68%"></span></div><div class="small mt-1">Internal marks</div>
+          <div class="hero-bar"><span class="violet" style="width:75%"></span></div><div class="small mt-1">Practical marks</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container">
+  <div class="stats-strip reveal" style="margin-top:-1.6rem">
+    <div class="row text-center g-3">
+      <div class="col-6 col-md-3"><div class="stat-num"><span data-count="600">0</span></div><div class="stat-label">Dataset rows</div></div>
+      <div class="col-6 col-md-3"><div class="stat-num"><span data-count="8">0</span></div><div class="stat-label">ML indicators</div></div>
+      <div class="col-6 col-md-3"><div class="stat-num"><span data-count="3">0</span></div><div class="stat-label">ML models compared</div></div>
+      <div class="col-6 col-md-3"><div class="stat-num"><span data-count="3">0</span></div><div class="stat-label">User roles</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+    <div class="text-center mb-4 reveal"><h2 class="fw-bold">See performance in action</h2>
+      <p class="text-muted">Real charts generated from the project dataset — dashboards, trends and performance bands.</p></div>
+    <div class="row g-4">
+      <div class="col-lg-4 reveal">
+        <div class="showcase-card">
+          <div class="showcase-img"><img src="{{ url_for('static', filename='images/dashboard-preview.svg') }}" alt="Student performance dashboard preview"></div>
+          <div class="showcase-body"><span class="showcase-tag">Dashboard</span>
+            <h5 class="mt-1 mb-1">Role-based dashboards</h5>
+            <p class="text-muted small mb-0">Admins, teachers and students each see a focused view — stats, charts, predictions and recommendations.</p></div>
+        </div>
+      </div>
+      <div class="col-lg-4 reveal" style="--d:.12s">
+        <div class="showcase-card">
+          <div class="showcase-img"><img class="contain" src="{{ url_for('static', filename='images/chart-attendance.png') }}" alt="Attendance versus final exam marks chart"></div>
+          <div class="showcase-body"><span class="showcase-tag">Analytics</span>
+            <h5 class="mt-1 mb-1">Attendance vs final marks</h5>
+            <p class="text-muted small mb-0">600-student dataset chart: higher attendance and study hours track with higher final marks — the exact signal the ML model learns.</p></div>
+        </div>
+      </div>
+      <div class="col-lg-4 reveal" style="--d:.24s">
+        <div class="showcase-card">
+          <div class="showcase-img"><img class="contain" src="{{ url_for('static', filename='images/chart-bands.png') }}" alt="Students by predicted performance band chart"></div>
+          <div class="showcase-body"><span class="showcase-tag">Prediction</span>
+            <h5 class="mt-1 mb-1">Performance bands</h5>
+            <p class="text-muted small mb-0">Predictions are classified into clear categories, so teachers can quickly spot who may need extra support.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-5" id="login-portals">
+  <div class="container">
+    <div class="text-center mb-4 reveal"><h2 class="fw-bold">Choose your login</h2><p class="text-muted">Each role sees only the information it is allowed to see.</p></div>
+    <div class="row g-4 justify-content-center">
+      {% set portals = [('admin','Admin','shield-lock','Manage students, teachers, datasets, model training, reports and system settings.','primary'),
+                        ('teacher','Teacher','person-badge','Add academic records, predict performance, track classes and find students who may need support.','success'),
+                        ('student','Student','person-workspace','View attendance, internal marks, predicted performance, charts and study recommendations.','warning')] %}
+      {% for key, title, icon, text, color in portals %}
+      <div class="col-md-4 reveal" style="--d:{{ loop.index0 * 0.12 }}s"><div class="card role-card card-{{ key }} h-100 text-center"><div class="card-body p-4">
+        <div class="role-icon text-bg-{{ color }}"><i class="bi bi-{{ icon }}"></i></div>
+        <h4 class="mt-3">{{ title }} Login</h4><p class="text-muted">{{ text }}</p>
+        <a class="btn btn-{{ color }} px-4" href="{{ url_for('auth.login', role=key) }}">Login as {{ title }}</a>
+        {% if key == 'teacher' %}<div class="small mt-2"><a href="{{ url_for('auth.register') }}">New teacher? Register</a></div>{% endif %}
+      </div></div></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="py-5 bg-white">
+  <div class="container">
+    <div class="text-center mb-4 reveal"><h2 class="fw-bold">Key features</h2><p class="text-muted">Everything needed to monitor and support academic progress.</p></div>
+    <div class="row g-4">
+      {% set feats = [('graph-up-arrow','ML performance prediction','Compares Linear Regression, Decision Tree and Random Forest and uses the best model to estimate final marks (0-100).'),
+                      ('lightbulb','Smart recommendations','Rule-based study tips that always explain which indicator (attendance, marks, study hours...) triggered them.'),
+                      ('bar-chart-line','Interactive analytics','Chart.js dashboards: attendance vs marks, semester trends, class averages and more.'),
+                      ('file-earmark-pdf','Reports & downloads','Student, class, semester and prediction reports as PDF, CSV or print-friendly pages.'),
+                      ('shield-check','Secure & role based','Hashed passwords, CSRF protection and strict access control for admin, teacher and student.'),
+                      ('database-up','Dataset & model management','Upload CSV data, validate it, review metrics and activate a retrained model safely.')] %}
+      {% for icon, title, text in feats %}
+      <div class="col-md-6 col-lg-4 reveal" style="--d:{{ (loop.index0 % 3) * 0.12 }}s"><div class="feature-box h-100"><div class="feature-icon"><i class="bi bi-{{ icon }}"></i></div>
+        <h5>{{ title }}</h5><p class="text-muted mb-0">{{ text }}</p></div></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+    <div class="text-center mb-4 reveal"><h2 class="fw-bold">How it works</h2></div>
+    <div class="row g-4 text-center steps-row">
+      {% for n, t, d in [(1,'Add records','Teachers enter attendance, marks, assignments and study hours.'),(2,'Predict','The trained model estimates the final exam marks.'),(3,'Understand','See the category, charts and the reasons behind each suggestion.'),(4,'Improve','Students and teachers act on clear, constructive recommendations.')] %}
+      <div class="col-md-3 reveal" style="--d:{{ loop.index0 * 0.12 }}s"><div class="step-num">{{ n }}</div><h5 class="mt-3">{{ t }}</h5><p class="text-muted">{{ d }}</p></div>
+      {% endfor %}
+    </div>
+    <div class="estimate-note mt-4 mx-auto reveal" style="max-width:760px"><i class="bi bi-info-circle"></i> <strong>Please note:</strong> predictions are ML-based estimates to support planning, not guaranteed examination results.</div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="container text-center">
+    <h2 class="fw-bold text-white">Questions or want a demo?</h2>
+    <p class="text-white-50">Send us a message and we will get back to you.</p>
+    <a class="btn btn-warning btn-lg" href="{{ url_for('main.contact') }}"><i class="bi bi-envelope"></i> Contact us</a>
+  </div>
+</section>
+{% endblock %}

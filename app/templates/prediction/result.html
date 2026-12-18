@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import badge, estimate_note %}
+{% block title %}Prediction Result{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between flex-wrap gap-2"><h3 class="page-title">Prediction Result</h3>
+<div class="btn-group align-self-start no-print">
+  <a class="btn btn-outline-dark" href="{{ url_for('reports.download', kind='prediction', ident=p.id, fmt='pdf') }}">PDF</a>
+  <a class="btn btn-outline-dark" href="{{ url_for('reports.download', kind='prediction', ident=p.id, fmt='csv') }}">CSV</a>
+  <a class="btn btn-outline-dark" target="_blank" href="{{ url_for('reports.download', kind='prediction', ident=p.id, fmt='print') }}">Print</a>
+  {% if current_user.role != 'student' %}<a class="btn btn-primary" href="{{ url_for('prediction.new', student_id=p.student_id) }}">New prediction</a>{% endif %}</div></div>
+<div class="mb-3">{{ estimate_note() }}</div>
+<div class="row g-3 mb-3">
+  <div class="col-lg-4"><div class="card h-100 text-center"><div class="card-body">
+    <div class="text-muted">{{ p.student.full_name }} ({{ p.student.student_code }})</div>
+    <div class="score-circle">{{ '%.1f'|format(p.predicted_marks) }}<small class="fs-5 text-muted">/100</small></div>
+    <div class="fs-5">{{ badge(p.category, CATEGORY_BADGE) }}</div>
+    <div class="small text-muted mt-2">Estimated final examination marks &middot; {{ p.created_at.strftime('%d %b %Y %H:%M') }}</div>
+    <div class="chart-box mt-3" style="height:200px"><canvas id="gauge"></canvas></div></div></div></div>
+  <div class="col-lg-8"><div class="card h-100"><div class="card-header">Input indicators used for this estimate</div><div class="card-body">
+    <div class="chart-box"><canvas id="inputs"></canvas></div></div></div></div>
+</div>
+<div class="card"><div class="card-header">Study recommendations</div><div class="card-body">
+  {% for r in recommendations %}<div class="mb-2"><span class="badge text-bg-{{ {'high':'danger','medium':'warning','info':'success'}.get(r.severity,'secondary') }}">{{ r.indicator }}</span> {{ r.message }}</div>{% endfor %}
+  <p class="small text-muted mt-3 mb-0">Suggestions are triggered by the indicators shown above. They are study tips, not medical, psychological or definitive judgments.</p>
+</div></div>
+{% endblock %}
+{% block scripts %}<script>
+const P = {{ p.predicted_marks|tojson }};
+const IN = {{ inputs|tojson }};
+const LABELS = {{ FIELD_META|tojson }};
+new Chart(document.getElementById("gauge"), {type: "doughnut",
+  data: {labels: ["Predicted", "Remaining"], datasets: [{data: [P, 100 - P], backgroundColor: ["#2c3e82", "#e3e7f3"]}]},
+  options: {responsive: true, maintainAspectRatio: false, cutout: "70%", plugins: {legend: {display: false}}}});
+const keys = Object.keys(IN);
+barChart("inputs", keys.map(k => LABELS[k][0]), keys.map(k => IN[k]), "Value");
+</script>{% endblock %}

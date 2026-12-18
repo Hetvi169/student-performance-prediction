@@ -1,0 +1,35 @@
+{% extends "public/base_public.html" %}
+{% from "partials/macros.html" import csrf_field %}
+{% block title %}Contact Us{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container"><h1 class="fw-bold text-white">Contact Us</h1>
+  <p class="text-white-50 mb-0">We would love to hear from you.</p></div></section>
+<section class="py-5"><div class="container"><div class="row g-4">
+  <div class="col-lg-5 reveal reveal-left">
+    <div class="card h-100"><div class="card-body p-4">
+      <h5 class="mb-3">Get in touch</h5>
+      <p><i class="bi bi-envelope-fill text-primary"></i> <a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+      <p><i class="bi bi-telephone-fill text-primary"></i> {{ site.phone }}</p>
+      <p><i class="bi bi-geo-alt-fill text-primary"></i> {{ site.address }}</p>
+      <p class="mb-0"><i class="bi bi-building text-primary"></i> {{ site.college }}</p>
+      <hr><p class="small text-muted mb-0">Use the form to send a question, feedback or a demo request. Messages are read by the administrator.</p>
+    </div></div>
+  </div>
+  <div class="col-lg-7 reveal reveal-right" style="--d:.15s">
+    <div class="card"><div class="card-body p-4">
+      <h5 class="mb-3">Send us a message</h5>
+      <form method="post" novalidate>
+        {{ csrf_field() }}
+        <div class="d-none" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <div class="row g-3">
+          <div class="col-md-6"><label class="form-label" for="name">Your name</label><input class="form-control" id="name" name="name" value="{{ request.form.get('name','') }}" required></div>
+          <div class="col-md-6"><label class="form-label" for="email">Email</label><input class="form-control" type="email" id="email" name="email" value="{{ request.form.get('email','') }}" required></div>
+          <div class="col-12"><label class="form-label" for="subject">Subject</label><input class="form-control" id="subject" name="subject" value="{{ request.form.get('subject','') }}" required></div>
+          <div class="col-12"><label class="form-label" for="message">Message</label><textarea class="form-control" id="message" name="message" rows="5" maxlength="2000" required>{{ request.form.get('message','') }}</textarea></div>
+        </div>
+        <button class="btn btn-primary mt-3 px-4" type="submit"><i class="bi bi-send"></i> Send message</button>
+      </form>
+    </div></div>
+  </div>
+</div></div></section>
+{% endblock %}

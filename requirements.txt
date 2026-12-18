@@ -1,0 +1,16 @@
+Flask
+Flask-SQLAlchemy
+SQLAlchemy
+Flask-Login
+Flask-WTF
+PyMySQL
+cryptography
+python-dotenv
+numpy
+pandas
+scikit-learn
+joblib
+matplotlib
+seaborn
+reportlab
+pytest

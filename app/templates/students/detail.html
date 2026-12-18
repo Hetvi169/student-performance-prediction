@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import csrf_field, badge %}
+{% block title %}{{ student.full_name }}{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between flex-wrap gap-2"><h3 class="page-title">{{ student.full_name }} <small class="text-muted">({{ student.student_code }})</small></h3>
+<div class="d-flex gap-2 align-self-start flex-wrap">
+  {% if current_user.role != 'student' %}
+  <a class="btn btn-primary" href="{{ url_for('students.record_add', student_id=student.id) }}"><i class="bi bi-plus-lg"></i> Add academic record</a>
+  <a class="btn btn-outline-primary" href="{{ url_for('prediction.new', student_id=student.id) }}"><i class="bi bi-graph-up-arrow"></i> Predict</a>
+  <a class="btn btn-outline-secondary" href="{{ url_for('students.edit', student_id=student.id) }}">Edit</a>{% endif %}
+  <a class="btn btn-outline-secondary" href="{{ url_for('prediction.analysis', student_id=student.id) }}">Analysis</a>
+  <div class="btn-group"><a class="btn btn-outline-dark" href="{{ url_for('reports.download', kind='student', ident=student.id, fmt='pdf') }}">PDF</a>
+  <a class="btn btn-outline-dark" href="{{ url_for('reports.download', kind='student', ident=student.id, fmt='csv') }}">CSV</a>
+  <a class="btn btn-outline-dark" target="_blank" href="{{ url_for('reports.download', kind='student', ident=student.id, fmt='print') }}">Print</a></div>
+</div></div>
+<div class="card mb-3"><div class="card-body row small g-2">
+  <div class="col-md-3"><strong>Email:</strong> {{ student.email }}</div><div class="col-md-3"><strong>Course:</strong> {{ student.course }}</div>
+  <div class="col-md-3"><strong>Department:</strong> {{ student.department }}</div><div class="col-md-3"><strong>Semester:</strong> {{ student.semester }}</div>
+  <div class="col-md-3"><strong>Academic year:</strong> {{ student.academic_year }}</div><div class="col-md-3"><strong>Class:</strong> {{ student.classroom.label if student.classroom else '-' }}</div>
+</div></div>
+<div class="card mb-3"><div class="card-header">Academic history</div><div class="table-responsive"><table class="table table-sm align-middle mb-0">
+<thead><tr><th>Date</th><th>Sem</th><th>Subject</th><th>Attend %</th><th>Prev sem %</th><th>Internal</th><th>Assign</th><th>Practical</th><th>Study h</th><th>Assign done</th><th>Prev exam</th><th>Final (actual)</th><th></th></tr></thead><tbody>
+{% for r in records %}<tr><td>{{ r.created_at.strftime('%d %b %Y') }}</td><td>{{ r.semester }}</td><td>{{ r.subject.name if r.subject else '-' }}</td>
+<td>{{ r.attendance_percentage }}</td><td>{{ r.previous_semester_percentage }}</td><td>{{ r.internal_marks }}</td><td>{{ r.assignment_marks }}</td><td>{{ r.practical_marks }}</td>
+<td>{{ r.study_hours_per_day }}</td><td>{{ r.assignments_completed }}</td><td>{{ r.previous_exam_marks }}</td><td>{{ r.final_exam_marks if r.final_exam_marks is not none else '-' }}</td>
+<td class="text-end text-nowrap">{% if current_user.role != 'student' %}<a class="btn btn-sm btn-outline-secondary" href="{{ url_for('students.record_edit', record_id=r.id) }}">Edit</a>
+<form class="d-inline" method="post" action="{{ url_for('students.record_delete', record_id=r.id) }}" onsubmit="return confirm('Delete this record?')">{{ csrf_field() }}<button class="btn btn-sm btn-outline-danger">Del</button></form>{% endif %}</td></tr>
+{% else %}<tr><td colspan="13" class="text-center text-muted py-3">No academic records yet.</td></tr>{% endfor %}
+</tbody></table></div></div>
+<div class="card"><div class="card-header">Prediction history</div><div class="table-responsive"><table class="table table-sm mb-0">
+<thead><tr><th>Date</th><th>Predicted marks</th><th>Category</th><th></th></tr></thead><tbody>
+{% for p in predictions %}<tr><td>{{ p.created_at.strftime('%d %b %Y %H:%M') }}</td><td>{{ '%.1f'|format(p.predicted_marks) }}</td><td>{{ badge(p.category, CATEGORY_BADGE) }}</td>
+<td class="text-end"><a class="btn btn-sm btn-outline-primary" href="{{ url_for('prediction.result', prediction_id=p.id) }}">Open</a></td></tr>
+{% else %}<tr><td colspan="4" class="text-center text-muted py-3">No predictions yet.</td></tr>{% endfor %}
+</tbody></table></div></div>
+{% endblock %}

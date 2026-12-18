@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Support List{% endblock %}
+{% block content %}
+<h3 class="page-title">Students Who May Need Additional Academic Support</h3>
+<p class="text-muted">A student appears here when the latest predicted marks are below <strong>{{ settings.support_threshold }}</strong>
+or the latest attendance is below <strong>75%</strong>. This is only a prompt for a supportive conversation, not a judgment about the student.</p>
+<div class="card"><div class="table-responsive"><table class="table align-middle mb-0">
+<thead><tr><th>Student</th><th>Class</th><th>Reason(s)</th><th></th></tr></thead><tbody>
+{% for s, reasons in items %}<tr><td>{{ s.full_name }} <small class="text-muted">({{ s.student_code }})</small></td>
+ <td>{{ s.classroom.label if s.classroom else '-' }}</td><td>{{ reasons|join('; ') }}</td>
+ <td class="text-end"><a class="btn btn-sm btn-outline-primary" href="{{ url_for('students.detail', student_id=s.id) }}">View</a>
+ <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('prediction.recommendations', student_id=s.id) }}">Suggestions</a></td></tr>
+{% else %}<tr><td colspan="4" class="text-center text-muted py-4">No students flagged right now.</td></tr>{% endfor %}
+</tbody></table></div></div>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import csrf_field %}
+{% block title %}{{ 'Edit' if teacher else 'Add' }} Teacher{% endblock %}
+{% block content %}
+<h3 class="page-title">{{ 'Edit' if teacher else 'Add' }} Teacher</h3>
+<div class="card"><div class="card-body">
+<form method="post">{{ csrf_field() }}
+<div class="row g-3">
+  <div class="col-md-6"><label class="form-label">Full name</label><input class="form-control" name="full_name" value="{{ values.get('full_name','') }}" required></div>
+  <div class="col-md-6"><label class="form-label">Username</label><input class="form-control" name="username" value="{{ values.get('username','') }}" {{ 'disabled' if teacher else 'required' }}></div>
+  <div class="col-md-6"><label class="form-label">Email</label><input class="form-control" type="email" name="email" value="{{ values.get('email','') }}" required></div>
+  <div class="col-md-6"><label class="form-label">Password {% if teacher %}<small class="text-muted">(leave blank to keep current)</small>{% endif %}</label>
+    <input class="form-control" type="password" name="password" {{ '' if teacher else 'required' }}></div>
+  <div class="col-md-4"><label class="form-label">Employee code</label><input class="form-control" name="employee_code" value="{{ values.get('employee_code','') }}" required></div>
+  <div class="col-md-4"><label class="form-label">Department</label><input class="form-control" name="department" value="{{ values.get('department','') }}" required></div>
+  <div class="col-md-4"><label class="form-label">Phone</label><input class="form-control" name="phone" value="{{ values.get('phone','') }}"></div>
+  <div class="col-md-6"><label class="form-label">Assign subjects</label>
+    <select class="form-select" name="subject_ids" multiple size="6">
+      {% for s in subjects %}<option value="{{ s.id }}" {{ 'selected' if teacher and s.teacher_id == teacher.id }}>{{ s.code }} - {{ s.name }} (Sem {{ s.semester }})</option>{% endfor %}
+    </select><div class="form-text">Hold Ctrl to select several.</div></div>
+  <div class="col-md-6"><label class="form-label">Assign classes</label>
+    <select class="form-select" name="class_ids" multiple size="6">
+      {% for c in classes %}<option value="{{ c.id }}" {{ 'selected' if teacher and c.teacher_id == teacher.id }}>{{ c.label }} (Sem {{ c.semester }})</option>{% endfor %}
+    </select><div class="form-text">A teacher can only see students of assigned classes.</div></div>
+  {% if teacher %}<div class="col-12"><div class="form-check"><input class="form-check-input" type="checkbox" name="is_approved" id="ap" {{ 'checked' if values.get('is_approved') }}><label class="form-check-label" for="ap">Account approved (can log in)</label></div></div>{% endif %}
+</div>
+<div class="mt-4"><button class="btn btn-primary">Save</button> <a class="btn btn-outline-secondary" href="{{ url_for('admin.teachers') }}">Cancel</a></div>
+</form></div></div>
+{% endblock %}

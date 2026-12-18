@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import csrf_field %}
+{% block title %}Teacher Registration{% endblock %}
+{% block auth %}
+<div class="card auth-card" style="max-width:560px"><div class="card-body p-4">
+  <h4 class="mb-1">Teacher Registration</h4>
+  <p class="text-muted small">Your account will be activated after the admin approves it.</p>
+  <form method="post">
+    {{ csrf_field() }}
+    <div class="row g-3">
+      <div class="col-12"><label class="form-label">Full name</label><input class="form-control" name="full_name" value="{{ request.form.get('full_name','') }}" required></div>
+      <div class="col-md-6"><label class="form-label">Username</label><input class="form-control" name="username" value="{{ request.form.get('username','') }}" required></div>
+      <div class="col-md-6"><label class="form-label">Email</label><input class="form-control" type="email" name="email" value="{{ request.form.get('email','') }}" required></div>
+      <div class="col-md-6"><label class="form-label">Employee code</label><input class="form-control" name="employee_code" value="{{ request.form.get('employee_code','') }}" required></div>
+      <div class="col-md-6"><label class="form-label">Department</label><input class="form-control" name="department" value="{{ request.form.get('department','') }}" required></div>
+      <div class="col-md-6"><label class="form-label">Password</label><input class="form-control" type="password" name="password" required></div>
+      <div class="col-md-6"><label class="form-label">Confirm password</label><input class="form-control" type="password" name="confirm" required></div>
+      <div class="col-12"><div class="form-text">Minimum 8 characters with at least one letter and one digit.</div></div>
+    </div>
+    <button class="btn btn-primary w-100 mt-3" type="submit">Submit registration</button>
+  </form>
+  <p class="text-center small mt-3 mb-0"><a href="{{ url_for('auth.login') }}">Back to login</a></p>
+</div></div>
+{% endblock %}

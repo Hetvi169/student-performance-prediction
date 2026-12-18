@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import csrf_field %}
+{% block title %}Classes{% endblock %}
+{% block content %}
+<h3 class="page-title">Classes / Divisions</h3>
+<div class="row g-3"><div class="col-lg-4"><div class="card"><div class="card-header">Add class</div><div class="card-body">
+<form method="post">{{ csrf_field() }}
+  <div class="mb-2"><label class="form-label">Class name</label><input class="form-control" name="name" placeholder="BCA Sem 6" required></div>
+  <div class="mb-2"><label class="form-label">Division</label><input class="form-control" name="division" value="A" required></div>
+  <div class="mb-2"><label class="form-label">Department</label><input class="form-control" name="department" placeholder="Computer Applications" required></div>
+  <div class="mb-3"><label class="form-label">Semester</label><input class="form-control" type="number" min="1" max="12" name="semester" required></div>
+  <button class="btn btn-primary w-100">Add class</button></form></div></div></div>
+<div class="col-lg-8"><div class="card"><div class="table-responsive"><table class="table align-middle mb-0">
+<thead><tr><th>Class</th><th>Department</th><th>Sem</th><th>Class teacher</th><th>Students</th><th></th></tr></thead><tbody>
+{% for c in classes %}<tr><td>{{ c.label }}</td><td>{{ c.department }}</td><td>{{ c.semester }}</td><td>{{ c.teacher.full_name if c.teacher else '-' }}</td><td>{{ c.students|length }}</td>
+<td class="text-end"><form method="post" action="{{ url_for('admin.class_delete', class_id=c.id) }}" onsubmit="return confirm('Delete this class?')">{{ csrf_field() }}<button class="btn btn-sm btn-outline-danger">Delete</button></form></td></tr>
+{% else %}<tr><td colspan="6" class="text-center text-muted py-4">No classes yet.</td></tr>{% endfor %}
+</tbody></table></div></div></div></div>
+{% endblock %}

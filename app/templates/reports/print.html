@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}{{ report.title }}{% endblock %}
+{% block content %}{{ self.body() }}{% endblock %}
+{% block body %}
+<div class="d-flex justify-content-between no-print mb-3"><span></span><button class="btn btn-primary" onclick="window.print()"><i class="bi bi-printer"></i> Print</button></div>
+<div class="card"><div class="card-body">
+  <h3>{{ report.title }}</h3>
+  {% if report.subtitle %}<h5 class="text-muted">{{ report.subtitle }}</h5>{% endif %}
+  <div class="row small mb-3">{% for label, value in report.meta %}<div class="col-md-4"><strong>{{ label }}:</strong> {{ value if value is not none else '-' }}</div>{% endfor %}</div>
+  {% for t in report.tables %}
+  <h6 class="mt-4">{{ t.heading }}</h6>
+  <div class="table-responsive"><table class="table table-sm table-bordered">
+    <thead><tr>{% for h in t.headers %}<th>{{ h }}</th>{% endfor %}</tr></thead><tbody>
+    {% for row in t.rows %}<tr>{% for c in row %}<td>{{ c if c is not none else '-' }}</td>{% endfor %}</tr>
+    {% else %}<tr><td colspan="{{ t.headers|length }}" class="text-center text-muted">No data available.</td></tr>{% endfor %}
+  </tbody></table></div>
+  {% endfor %}
+  <div class="estimate-note mt-3">Predicted marks are machine-learning estimates based on past data. They are not guaranteed examination results.</div>
+</div></div>
+{% endblock %}

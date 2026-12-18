@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 700" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Student with phone showing performance prediction">
+  <defs>
+    <linearGradient id="phoneG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0ea5e9"/><stop offset="1" stop-color="#14b8a6"/>
+    </linearGradient>
+    <linearGradient id="ringG" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f59e0b"/><stop offset="1" stop-color="#f97316"/>
+    </linearGradient>
+    <radialGradient id="glow2" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#38bdf8" stop-opacity="0.30"/><stop offset="1" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft2" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#0b0729" flood-opacity="0.4"/>
+    </filter>
+    <pattern id="dots2" width="36" height="36" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="2.2" fill="#ffffff" opacity="0.14"/>
+    </pattern>
+  </defs>
+
+  <rect x="0" y="0" width="700" height="260" fill="url(#dots2)"/>
+  <ellipse cx="1230" cy="360" rx="460" ry="330" fill="url(#glow2)"/>
+  <circle cx="80" cy="660" r="210" fill="#7c3aed" opacity="0.15"/>
+
+  <!-- twinkles -->
+  <g fill="#ffffff">
+    <circle cx="180" cy="130" r="3.5"><animate attributeName="opacity" values="0.8;0.25;0.8" dur="3.2s" repeatCount="indefinite"/></circle>
+    <circle cx="520" cy="80" r="2.8"><animate attributeName="opacity" values="0.5;0.15;0.5" dur="4s" repeatCount="indefinite"/></circle>
+    <circle cx="820" cy="120" r="3.4"><animate attributeName="opacity" values="0.65;0.2;0.65" dur="3.8s" repeatCount="indefinite"/></circle>
+    <path d="M700 190 l7 15 16 2 -12 11 3 16 -14 -8 -14 8 3 -16 -12 -11 16 -2z" fill="#fbbf24" opacity="0.9">
+      <animateTransform attributeName="transform" type="translate" values="0 0;0 -11;0 0" dur="5.5s" repeatCount="indefinite"/>
+    </path>
+  </g>
+
+  <!-- ===== smartphone mockup (right-center) ===== -->
+  <g filter="url(#soft2)">
+    <animateTransform attributeName="transform" type="translate" values="0 0;0 -10;0 0" dur="7s" repeatCount="indefinite"/>
+    <rect x="1186" y="120" width="250" height="500" rx="42" fill="#0f172a"/>
+    <rect x="1200" y="138" width="222" height="464" rx="32" fill="#ffffff"/>
+    <rect x="1272" y="150" width="78" height="16" rx="8" fill="#0f172a"/>
+    <!-- app header -->
+    <rect x="1200" y="138" width="222" height="74" rx="32" fill="#eef1fd"/>
+    <rect x="1200" y="186" width="222" height="26" fill="#eef1fd"/>
+    <circle cx="1240" cy="172" r="15" fill="#4f46e5"/>
+    <text x="1240" y="178" font-family="'Segoe UI',sans-serif" font-size="12" font-weight="800" fill="#ffffff" text-anchor="middle">78</text>
+    <text x="1266" y="168" font-family="'Segoe UI',sans-serif" font-size="12.5" font-weight="700" fill="#232a4d">My Prediction</text>
+    <text x="1266" y="185" font-family="'Segoe UI',sans-serif" font-size="10" fill="#64708f">Semester 6 · BCA</text>
+    <!-- score ring -->
+    <circle cx="1311" cy="292" r="62" fill="none" stroke="#e8ebf7" stroke-width="14"/>
+    <circle cx="1311" cy="292" r="62" fill="none" stroke="url(#ringG)" stroke-width="14" stroke-linecap="round"
+            stroke-dasharray="304 390" transform="rotate(-90 1311 292)"/>
+    <text x="1311" y="290" font-family="'Segoe UI',sans-serif" font-size="34" font-weight="800" fill="#312e81" text-anchor="middle">78</text>
+    <text x="1311" y="314" font-family="'Segoe UI',sans-serif" font-size="11" fill="#64708f" text-anchor="middle">out of 100</text>
+    <rect x="1261" y="368" width="100" height="24" rx="12" fill="#059669"/>
+    <text x="1311" y="384" font-family="'Segoe UI',sans-serif" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">Very Good</text>
+    <!-- mini bars in phone -->
+    <g>
+      <rect x="1232" y="452" width="20" height="34" rx="5" fill="#38bdf8"/>
+      <rect x="1264" y="436" width="20" height="50" rx="5" fill="#14b8a6"/>
+      <rect x="1296" y="444" width="20" height="42" rx="5" fill="#f59e0b"/>
+      <rect x="1328" y="420" width="20" height="66" rx="5" fill="#7c3aed"/>
+      <rect x="1360" y="440" width="20" height="46" rx="5" fill="#f472b6"/>
+    </g>
+    <line x1="1224" y1="486" x2="1388" y2="486" stroke="#dfe4f7" stroke-width="2"/>
+    <text x="1224" y="516" font-family="'Segoe UI',sans-serif" font-size="10.5" fill="#64708f">Attendance 92% · Study 6h/day</text>
+    <rect x="1224" y="532" width="164" height="34" rx="10" fill="url(#phoneG)"/>
+    <text x="1306" y="553" font-family="'Segoe UI',sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">View Report</text>
+  </g>
+
+  <!-- floating side cards around phone -->
+  <g filter="url(#soft2)">
+    <animateTransform attributeName="transform" type="translate" values="0 0;0 -13;0 0" dur="5.5s" repeatCount="indefinite"/>
+    <rect x="940" y="180" width="196" height="70" rx="16" fill="#ffffff" opacity="0.96"/>
+    <circle cx="972" cy="215" r="17" fill="#ecfdf5"/>
+    <path d="M963 215 l6 6 12 -13" stroke="#059669" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="998" y="209" font-family="'Segoe UI',sans-serif" font-size="12.5" font-weight="700" fill="#232a4d">Attendance</text>
+    <text x="998" y="228" font-family="'Segoe UI',sans-serif" font-size="12" font-weight="800" fill="#059669">92% · Excellent</text>
+  </g>
+  <g filter="url(#soft2)">
+    <animateTransform attributeName="transform" type="translate" values="0 0;0 10;0 0" dur="6.2s" repeatCount="indefinite"/>
+    <rect x="1448" y="300" width="132" height="86" rx="16" fill="#ffffff" opacity="0.96"/>
+    <text x="1466" y="326" font-family="'Segoe UI',sans-serif" font-size="11" font-weight="600" fill="#64708f">GROWTH</text>
+    <text x="1466" y="352" font-family="'Segoe UI',sans-serif" font-size="21" font-weight="800" fill="#312e81">+12%</text>
+    <path d="M1466 368 l22 -10 20 5 26 -18" stroke="#f59e0b" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+  </g>
+  <g filter="url(#soft2)">
+    <animateTransform attributeName="transform" type="translate" values="0 0;0 -9;0 0" dur="6.8s" repeatCount="indefinite"/>
+    <rect x="960" y="430" width="168" height="58" rx="15" fill="#ffffff" opacity="0.94"/>
+    <circle cx="986" cy="459" r="13" fill="#fef3c7"/>
+    <text x="986" y="465" font-family="'Segoe UI',sans-serif" font-size="13" font-weight="800" fill="#92400e" text-anchor="middle">A+</text>
+    <text x="1008" y="455" font-family="'Segoe UI',sans-serif" font-size="12" font-weight="700" fill="#232a4d">Top Performer</text>
+    <text x="1008" y="472" font-family="'Segoe UI',sans-serif" font-size="10.5" fill="#64708f">Class A · Sem 6</text>
+  </g>
+
+  <!-- graduation cap -->
+  <g filter="url(#soft2)">
+    <animateTransform attributeName="transform" type="translate" values="0 0;0 -14;0 0" dur="5s" repeatCount="indefinite"/>
+    <path d="M1020 120 L1092 92 L1164 120 L1092 148 Z" fill="#f59e0b"/>
+    <path d="M1054 134 L1054 162 Q1092 179 1130 162 L1130 134 L1092 148 Z" fill="#b45309"/>
+    <rect x="1152" y="120" width="5" height="40" rx="2.5" fill="#fbbf24"/>
+    <circle cx="1154" cy="166" r="8" fill="#fbbf24"/>
+  </g>
+
+  <!-- student sitting cross-legged with book (bottom right) -->
+  <ellipse cx="1150" cy="678" rx="150" ry="12" fill="#0b0729" opacity="0.35"/>
+  <g>
+    <animateTransform attributeName="transform" type="translate" values="0 0;0 -6;0 0" dur="4.8s" repeatCount="indefinite"/>
+    <circle cx="1092" cy="560" r="27" fill="#c68642"/>
+    <path d="M1065 552 Q1092 524 1119 552 L1119 540 Q1092 518 1065 540 Z" fill="#0f172a"/>
+    <circle cx="1083" cy="561" r="2.8" fill="#0f172a"/><circle cx="1102" cy="561" r="2.8" fill="#0f172a"/>
+    <path d="M1085 573 Q1092 578 1100 573" stroke="#0f172a" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+    <rect x="1062" y="586" width="60" height="52" rx="19" fill="#f472b6"/>
+    <!-- open book -->
+    <path d="M1092 600 L1050 588 L1050 628 L1092 640 Z" fill="#ffffff"/>
+    <path d="M1092 600 L1134 588 L1134 628 L1092 640 Z" fill="#e2e8f0"/>
+    <path d="M1058 598 L1084 605 M1058 610 L1084 617 M1100 605 L1126 598 M1100 617 L1126 610" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- crossed legs -->
+    <rect x="1058" y="634" width="52" height="20" rx="10" fill="#312e81" transform="rotate(14 1084 644)"/>
+    <rect x="1100" y="634" width="52" height="20" rx="10" fill="#312e81" transform="rotate(-14 1126 644)"/>
+  </g>
+
+  <!-- plant -->
+  <g opacity="0.9">
+    <path d="M1470 660 L1482 600 L1518 600 L1530 660 Z" fill="#f59e0b"/>
+    <path d="M1500 600 Q1480 560 1452 552 Q1474 596 1496 606 Z" fill="#14b8a6"/>
+    <path d="M1502 598 Q1506 556 1530 544 Q1534 592 1510 606 Z" fill="#2dd4bf"/>
+    <path d="M1500 600 Q1500 562 1482 540 Q1512 556 1512 600 Z" fill="#0d9488"/>
+  </g>
+
+  <!-- lamp glow left of phone -->
+  <g opacity="0.9">
+    <animateTransform attributeName="transform" type="translate" values="0 0;0 -7;0 0" dur="6s" repeatCount="indefinite"/>
+    <rect x="910" y="560" width="10" height="96" rx="5" fill="#ffffff" opacity="0.35"/>
+    <path d="M882 560 L900 516 L948 516 L966 560 Z" fill="#fbbf24" opacity="0.9"/>
+    <circle cx="924" cy="548" r="34" fill="#fbbf24" opacity="0.16"/>
+  </g>
+</svg>

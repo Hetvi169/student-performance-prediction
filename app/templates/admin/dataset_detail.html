@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import csrf_field %}
+{% block title %}Dataset{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between"><h3 class="page-title">Dataset: {{ ds.original_name }}</h3>
+<a class="btn btn-outline-secondary btn-sm align-self-start" href="{{ url_for('admin.datasets') }}">Back</a></div>
+<div class="row g-3">
+ <div class="col-lg-6"><div class="card h-100"><div class="card-header">Validation report</div><div class="card-body">
+  <p>Status: <span class="badge text-bg-{{ {'invalid':'danger','validated':'info','activated':'success'}.get(ds.status,'secondary') }}">{{ ds.status }}</span> &middot; {{ ds.row_count }} rows</p>
+  {% if validation.error %}<div class="alert alert-danger">{{ validation.error }}</div>{% endif %}
+  {% if validation.rows is defined %}
+  <p class="mb-1">Duplicate rows: <strong>{{ validation.duplicate_rows }}</strong> &middot; Duplicate IDs: <strong>{{ validation.duplicate_ids }}</strong></p>
+  <div class="table-responsive"><table class="table table-sm"><thead><tr><th>Column</th><th>Missing</th><th>Out of range</th></tr></thead><tbody>
+  {% for col, n in validation.missing_values.items() %}<tr><td>{{ col }}</td><td>{{ n }}</td><td>{{ validation.invalid_values.get(col, '-') }}</td></tr>{% endfor %}
+  </tbody></table></div>
+  <p class="small text-muted mb-0">Missing values are filled (median) inside the training pipeline; impossible values are treated as missing; duplicates are removed.</p>
+  {% endif %}
+ </div></div></div>
+ <div class="col-lg-6"><div class="card h-100"><div class="card-header">Train &amp; activate</div><div class="card-body">
+  {% if ds.status != 'invalid' %}
+  <form method="post" action="{{ url_for('admin.dataset_train', dataset_id=ds.id) }}" class="mb-3">{{ csrf_field() }}
+    <button class="btn btn-primary">1. Run trial training (does NOT change the live model)</button></form>
+  {% if training %}
+   <p class="mb-1">Trained {{ training.trained_at }} &middot; {{ training.rows_used }} rows used (train {{ training.train_rows }}, test {{ training.test_rows }})</p>
+   <div class="table-responsive"><table class="table table-sm"><thead><tr><th>Model</th><th>MAE</th><th>MSE</th><th>RMSE</th><th>R²</th><th>CV R²</th></tr></thead><tbody>
+   {% for r in training.results %}<tr class="{{ 'table-success' if r.model == training.best_model }}"><td>{{ r.model }}</td><td>{{ r.mae }}</td><td>{{ r.mse }}</td><td>{{ r.rmse }}</td><td>{{ r.r2 }}</td><td>{{ r.cv_r2_mean }}</td></tr>{% endfor %}
+   </tbody></table></div>
+   <p class="small">Best model: <strong>{{ training.best_model }}</strong>. Required minimum R² to activate: <strong>{{ min_r2 }}</strong>.</p>
+   {% if ds.status != 'activated' %}
+   <form method="post" action="{{ url_for('admin.dataset_activate', dataset_id=ds.id) }}" onsubmit="return confirm('Replace the live model with this one? The old model will be backed up.')">{{ csrf_field() }}
+     <button class="btn btn-warning">2. Activate this model</button></form>
+   {% else %}<div class="alert alert-success mb-0">This model is active.</div>{% endif %}
+  {% endif %}
+  {% else %}<p class="text-muted">An invalid dataset cannot be used for training.</p>{% endif %}
+ </div></div></div>
+ {% if stats %}<div class="col-12"><div class="card"><div class="card-header">Dataset statistics</div><div class="table-responsive"><table class="table table-sm mb-0">
+  <thead><tr><th>Column</th><th>count</th><th>mean</th><th>std</th><th>min</th><th>25%</th><th>50%</th><th>75%</th><th>max</th></tr></thead><tbody>
+  {% for r in stats %}<tr><td>{{ r.column }}</td><td>{{ r['count'] }}</td><td>{{ r['mean'] }}</td><td>{{ r['std'] }}</td><td>{{ r['min'] }}</td><td>{{ r['25%'] }}</td><td>{{ r['50%'] }}</td><td>{{ r['75%'] }}</td><td>{{ r['max'] }}</td></tr>{% endfor %}
+ </tbody></table></div></div></div>{% endif %}
+ {% if preview %}<div class="col-12"><div class="card"><div class="card-header">Preview (first 15 rows)</div><div class="table-responsive"><table class="table table-sm mb-0">
+  <thead><tr>{% for c in columns %}<th>{{ c }}</th>{% endfor %}</tr></thead><tbody>
+  {% for row in preview %}<tr>{% for c in columns %}<td>{{ row[c] }}</td>{% endfor %}</tr>{% endfor %}
+ </tbody></table></div></div></div>{% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import csrf_field, pager %}
+{% block title %}Students{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2"><h3 class="page-title mb-0">Students</h3>
+  <div class="d-flex gap-2">
+    <a class="btn btn-outline-secondary" href="{{ url_for('students.export_csv') }}"><i class="bi bi-download"></i> Export CSV</a>
+    {% if current_user.role == 'admin' %}<a class="btn btn-outline-primary" href="{{ url_for('students.import_csv') }}"><i class="bi bi-upload"></i> Import CSV</a>
+    <a class="btn btn-primary" href="{{ url_for('students.add') }}"><i class="bi bi-plus-lg"></i> Add student</a>{% endif %}</div></div>
+<form class="row g-2 my-3" method="get">
+  <div class="col-md-4"><input class="form-control" name="q" placeholder="Search name, ID or email" value="{{ filters.get('q','') }}"></div>
+  <div class="col-md-2"><select class="form-select" name="class_id"><option value="">All classes</option>
+    {% for c in classes %}<option value="{{ c.id }}" {{ 'selected' if filters.get('class_id') == c.id|string }}>{{ c.label }}</option>{% endfor %}</select></div>
+  <div class="col-md-2"><select class="form-select" name="semester"><option value="">All semesters</option>
+    {% for n in range(1, 13) %}<option value="{{ n }}" {{ 'selected' if filters.get('semester') == n|string }}>Semester {{ n }}</option>{% endfor %}</select></div>
+  <div class="col-md-2"><select class="form-select" name="department"><option value="">All departments</option>
+    {% for d in departments %}<option {{ 'selected' if filters.get('department') == d }}>{{ d }}</option>{% endfor %}</select></div>
+  <div class="col-md-2"><button class="btn btn-primary w-100">Filter</button></div>
+</form>
+<div class="card"><div class="table-responsive"><table class="table table-hover align-middle mb-0">
+<thead><tr><th>ID</th><th>Name</th><th>Class</th><th>Dept</th><th>Sem</th><th>Year</th><th class="text-end">Actions</th></tr></thead><tbody>
+{% for s in pagination.items %}<tr><td>{{ s.student_code }}</td><td>{{ s.full_name }}<br><small class="text-muted">{{ s.email }}</small></td>
+<td>{{ s.classroom.label if s.classroom else '-' }}</td><td>{{ s.department }}</td><td>{{ s.semester }}</td><td>{{ s.academic_year }}</td>
+<td class="text-end text-nowrap">
+  <a class="btn btn-sm btn-outline-primary" href="{{ url_for('students.detail', student_id=s.id) }}">View</a>
+  <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('students.edit', student_id=s.id) }}">Edit</a>
+  {% if current_user.role == 'admin' %}<form class="d-inline" method="post" action="{{ url_for('students.delete', student_id=s.id) }}" onsubmit="return confirm('Delete this student and all of their records?')">{{ csrf_field() }}<button class="btn btn-sm btn-outline-danger">Delete</button></form>{% endif %}
+</td></tr>
+{% else %}<tr><td colspan="7" class="text-center text-muted py-4">No students found.</td></tr>{% endfor %}
+</tbody></table></div></div>
+{{ pager(pagination, 'students.index', request.args.to_dict()) }}
+{% endblock %}

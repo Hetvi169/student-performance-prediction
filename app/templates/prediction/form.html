@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import csrf_field, numeric_fields, estimate_note %}
+{% block title %}Predict Performance{% endblock %}
+{% block content %}
+<h3 class="page-title">Predict Student Performance</h3>
+<div class="mb-3">{{ estimate_note() }}</div>
+<div class="card"><div class="card-body">
+<form method="get" class="row g-2 mb-4">
+  <div class="col-md-6"><label class="form-label">Student</label>
+    <select class="form-select" name="student_id" onchange="this.form.submit()"><option value="">- choose a student -</option>
+    {% for s in students %}<option value="{{ s.id }}" {{ 'selected' if selected == s.id|string }}>{{ s.full_name }} ({{ s.student_code }})</option>{% endfor %}</select>
+    <div class="form-text">Choosing a student pre-fills the form from the latest academic record (you can edit the values).</div></div>
+</form>
+{% if not students %}<div class="alert alert-info">No students available. Ask the admin to add students and assign classes.</div>{% endif %}
+<form method="post">{{ csrf_field() }}
+  <input type="hidden" name="student_id" value="{{ selected }}">
+  {{ numeric_fields(FIELD_META, values) }}
+  <button class="btn btn-primary mt-4" {{ 'disabled' if not selected }}><i class="bi bi-graph-up-arrow"></i> Predict final exam marks</button>
+  {% if not selected %}<span class="small text-muted ms-2">Select a student first.</span>{% endif %}
+</form></div></div>
+{% endblock %}

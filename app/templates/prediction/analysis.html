@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import estimate_note %}
+{% block title %}Performance Analysis{% endblock %}
+{% block content %}
+<h3 class="page-title">Performance Analysis</h3>
+{% if students %}
+<form method="get" class="row g-2 mb-3"><div class="col-md-5"><select class="form-select" name="student_id" onchange="this.form.submit()">
+  <option value="">- choose a student -</option>
+  {% for s in students %}<option value="{{ s.id }}" {{ 'selected' if student and student.id == s.id }}>{{ s.full_name }} ({{ s.student_code }})</option>{% endfor %}</select></div></form>
+{% endif %}
+{% if data %}
+<div class="mb-3">{{ estimate_note() }}</div>
+<div class="row g-3">
+  <div class="col-lg-6"><div class="card"><div class="card-header">Individual performance - predicted marks vs class average{% if data.class_average is not none %} ({{ data.class_average }}){% endif %}</div><div class="card-body"><div class="chart-box"><canvas id="a1"></canvas></div></div></div></div>
+  <div class="col-lg-6"><div class="card"><div class="card-header">Subject-wise internal marks</div><div class="card-body"><div class="chart-box"><canvas id="a2"></canvas></div></div></div></div>
+  <div class="col-lg-6"><div class="card"><div class="card-header">Semester-wise performance</div><div class="card-body"><div class="chart-box"><canvas id="a3"></canvas></div></div></div></div>
+  <div class="col-lg-6"><div class="card"><div class="card-header">Attendance vs internal marks</div><div class="card-body"><div class="chart-box"><canvas id="a4"></canvas></div></div></div></div>
+  <div class="col-lg-6"><div class="card"><div class="card-header">Internal marks vs final marks (actual)</div><div class="card-body"><div class="chart-box"><canvas id="a5"></canvas></div></div></div></div>
+  <div class="col-lg-6"><div class="card"><div class="card-header">Study hours vs predicted performance</div><div class="card-body"><div class="chart-box"><canvas id="a6"></canvas></div></div></div></div>
+</div>
+{% elif not students %}<div class="alert alert-info">No data to analyse yet.</div>
+{% else %}<div class="alert alert-info">Choose a student to see the analysis.</div>{% endif %}
+{% endblock %}
+{% block scripts %}{% if data %}<script>
+const A = {{ data|tojson }};
+const avgLine = A.class_average === null ? null : A.predictions.labels.map(() => A.class_average);
+const ds = [{label: "Predicted marks", data: A.predictions.values}];
+if (avgLine) ds.push({label: "Class average", data: avgLine});
+lineChart("a1", A.predictions.labels, ds, 100);
+barChart("a2", A.subjects.labels, A.subjects.values, "Avg internal marks", "#3fa796");
+lineChart("a3", A.semester.labels, [{label: "Internal (avg)", data: A.semester.internal}, {label: "Final (actual)", data: A.semester.final}], 100);
+scatterChart("a4", A.attendance_vs_marks, "Records", "Attendance %", "Internal marks");
+scatterChart("a5", A.internal_vs_final, "Records", "Internal marks", "Final marks");
+scatterChart("a6", A.study_vs_perf, "Predictions", "Study hours / day", "Predicted marks");
+</script>{% endif %}{% endblock %}

@@ -1,0 +1,55 @@
+{% macro item(endpoint, icon, text) %}
+<a class="nav-link {{ 'active' if request.endpoint == endpoint }}" href="{{ url_for(endpoint) }}">
+  <i class="bi bi-{{ icon }}"></i> {{ text }}</a>
+{% endmacro %}
+<div class="brand"><i class="bi bi-mortarboard-fill"></i> Student Performance<br><small class="fw-normal">Prediction System</small></div>
+<nav class="nav flex-column pb-3">
+{% if current_user.role == 'admin' %}
+  <div class="nav-section">Overview</div>
+  {{ item('admin.dashboard', 'speedometer2', 'Dashboard') }}
+  <div class="nav-section">Management</div>
+  {{ item('students.index', 'people', 'Students') }}
+  {{ item('students.add', 'person-plus', 'Add Student') }}
+  {{ item('students.import_csv', 'upload', 'Import Students') }}
+  {{ item('students.records', 'journal-text', 'Academic Records') }}
+  {{ item('admin.teachers', 'person-badge', 'Teachers') }}
+  {{ item('admin.classes', 'diagram-3', 'Classes') }}
+  {{ item('admin.subjects', 'book', 'Subjects') }}
+  <div class="nav-section">Prediction</div>
+  {{ item('prediction.new', 'graph-up-arrow', 'Predict Performance') }}
+  {{ item('prediction.history', 'clock-history', 'Prediction History') }}
+  {{ item('prediction.analysis', 'bar-chart-line', 'Performance Analysis') }}
+  {{ item('prediction.recommendations', 'lightbulb', 'Recommendations') }}
+  {{ item('teacher.support', 'life-preserver', 'Support List') }}
+  <div class="nav-section">System</div>
+  {{ item('admin.datasets', 'database', 'Datasets & Model') }}
+  {{ item('reports.index', 'file-earmark-text', 'Reports') }}
+  {{ item('admin.settings', 'gear', 'Settings') }}
+  {{ item('admin.messages', 'envelope', 'Contact Messages') }}
+  {{ item('admin.logs', 'activity', 'Activity Logs') }}
+{% elif current_user.role == 'teacher' %}
+  <div class="nav-section">Overview</div>
+  {{ item('teacher.dashboard', 'speedometer2', 'Dashboard') }}
+  <div class="nav-section">My Students</div>
+  {{ item('students.index', 'people', 'Students') }}
+  {{ item('students.records', 'journal-text', 'Academic Records') }}
+  {{ item('teacher.classes', 'diagram-3', 'My Classes') }}
+  {{ item('teacher.support', 'life-preserver', 'Support List') }}
+  <div class="nav-section">Prediction</div>
+  {{ item('prediction.new', 'graph-up-arrow', 'Predict Performance') }}
+  {{ item('prediction.history', 'clock-history', 'Prediction History') }}
+  {{ item('prediction.analysis', 'bar-chart-line', 'Performance Analysis') }}
+  {{ item('prediction.recommendations', 'lightbulb', 'Recommendations') }}
+  <div class="nav-section">Reports</div>
+  {{ item('reports.index', 'file-earmark-text', 'Reports') }}
+{% else %}
+  <div class="nav-section">My Performance</div>
+  {{ item('student.dashboard', 'speedometer2', 'Dashboard') }}
+  {{ item('prediction.analysis', 'bar-chart-line', 'Performance Analysis') }}
+  {{ item('prediction.history', 'clock-history', 'Prediction History') }}
+  {{ item('prediction.recommendations', 'lightbulb', 'Recommendations') }}
+  {{ item('reports.index', 'file-earmark-text', 'My Reports') }}
+{% endif %}
+  <div class="nav-section">Account</div>
+  {{ item('auth.profile', 'person-circle', 'My Profile') }}
+</nav>

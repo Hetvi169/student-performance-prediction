@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import csrf_field %}
+{% block title %}Subjects{% endblock %}
+{% block content %}
+<h3 class="page-title">Subjects</h3>
+<div class="row g-3"><div class="col-lg-4"><div class="card"><div class="card-header">Add subject</div><div class="card-body">
+<form method="post">{{ csrf_field() }}
+  <div class="mb-2"><label class="form-label">Subject code</label><input class="form-control" name="code" placeholder="BCA601" required></div>
+  <div class="mb-2"><label class="form-label">Subject name</label><input class="form-control" name="name" required></div>
+  <div class="mb-3"><label class="form-label">Semester</label><input class="form-control" type="number" min="1" max="12" name="semester" required></div>
+  <button class="btn btn-primary w-100">Add subject</button></form></div></div></div>
+<div class="col-lg-8"><div class="card"><div class="table-responsive"><table class="table align-middle mb-0">
+<thead><tr><th>Code</th><th>Name</th><th>Sem</th><th>Teacher</th><th></th></tr></thead><tbody>
+{% for s in subjects %}<tr><td>{{ s.code }}</td><td>{{ s.name }}</td><td>{{ s.semester }}</td><td>{{ s.teacher.full_name if s.teacher else '-' }}</td>
+<td class="text-end"><form method="post" action="{{ url_for('admin.subject_delete', subject_id=s.id) }}" onsubmit="return confirm('Delete this subject?')">{{ csrf_field() }}<button class="btn btn-sm btn-outline-danger">Delete</button></form></td></tr>
+{% else %}<tr><td colspan="5" class="text-center text-muted py-4">No subjects yet.</td></tr>{% endfor %}
+</tbody></table></div></div></div></div>
+{% endblock %}

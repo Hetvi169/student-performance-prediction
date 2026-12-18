@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import csrf_field, badge, pager %}
+{% block title %}Prediction History{% endblock %}
+{% block content %}
+<h3 class="page-title">Prediction History</h3>
+<form class="row g-2 mb-3" method="get">
+  {% if students %}<div class="col-md-3"><select class="form-select" name="student_id"><option value="">All students</option>
+    {% for s in students %}<option value="{{ s.id }}" {{ 'selected' if filters.get('student_id') == s.id|string }}>{{ s.full_name }}</option>{% endfor %}</select></div>{% endif %}
+  <div class="col-md-2"><select class="form-select" name="category"><option value="">All categories</option>
+    {% for c in CATEGORY_BADGE %}<option {{ 'selected' if filters.get('category') == c }}>{{ c }}</option>{% endfor %}</select></div>
+  <div class="col-md-2"><input class="form-control" type="date" name="date_from" value="{{ filters.get('date_from','') }}"></div>
+  <div class="col-md-2"><input class="form-control" type="date" name="date_to" value="{{ filters.get('date_to','') }}"></div>
+  <div class="col-md-2"><button class="btn btn-primary w-100">Filter</button></div>
+</form>
+<form method="get" action="{{ url_for('prediction.compare') }}">
+<div class="card"><div class="table-responsive"><table class="table align-middle mb-0">
+<thead><tr><th>Compare</th><th>Date &amp; time</th><th>Student</th><th>Predicted marks</th><th>Category</th><th></th></tr></thead><tbody>
+{% for p in pagination.items %}<tr>
+ <td><input class="form-check-input cmp" type="checkbox" value="{{ p.id }}"></td>
+ <td>{{ p.created_at.strftime('%d %b %Y %H:%M') }}</td><td>{{ p.student.full_name }}</td><td>{{ '%.1f'|format(p.predicted_marks) }}</td><td>{{ badge(p.category, CATEGORY_BADGE) }}</td>
+ <td class="text-end text-nowrap"><a class="btn btn-sm btn-outline-primary" href="{{ url_for('prediction.result', prediction_id=p.id) }}">Open</a>
+ {% if current_user.role != 'student' %}<button type="submit" form="del{{ p.id }}" class="btn btn-sm btn-outline-danger" onclick="return confirm('Delete this prediction?')">Delete</button>{% endif %}</td></tr>
+{% else %}<tr><td colspan="6" class="text-center text-muted py-4">No predictions found.</td></tr>{% endfor %}
+</tbody></table></div></div>
+<input type="hidden" name="a" id="cmpA"><input type="hidden" name="b" id="cmpB">
+<button type="submit" class="btn btn-outline-primary mt-3" id="cmpBtn" disabled>Compare selected (choose 2)</button>
+</form>
+{% for p in pagination.items %}{% if current_user.role != 'student' %}
+<form id="del{{ p.id }}" method="post" action="{{ url_for('prediction.delete', prediction_id=p.id) }}">{{ csrf_field() }}</form>{% endif %}{% endfor %}
+{{ pager(pagination, 'prediction.history', request.args.to_dict()) }}
+{% endblock %}
+{% block scripts %}<script>
+const boxes = [...document.querySelectorAll(".cmp")];
+boxes.forEach(b => b.addEventListener("change", () => {
+  const sel = boxes.filter(x => x.checked);
+  if (sel.length > 2) { b.checked = false; return; }
+  document.getElementById("cmpA").value = sel[0] ? sel[0].value : "";
+  document.getElementById("cmpB").value = sel[1] ? sel[1].value : "";
+  document.getElementById("cmpBtn").disabled = sel.length !== 2;
+}));
+</script>{% endblock %}

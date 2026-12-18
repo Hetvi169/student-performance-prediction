@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import csrf_field %}
+{% block title %}Datasets & Model{% endblock %}
+{% block content %}
+<h3 class="page-title">Dataset Management &amp; Model Training</h3>
+<div class="row g-3">
+  <div class="col-lg-5"><div class="card h-100"><div class="card-header">Upload CSV dataset</div><div class="card-body">
+    <form method="post" action="{{ url_for('admin.dataset_upload') }}" enctype="multipart/form-data">{{ csrf_field() }}
+      <input class="form-control mb-2" type="file" name="file" accept=".csv" required>
+      <button class="btn btn-primary">Upload &amp; validate</button>
+    </form>
+    <p class="small text-muted mt-3 mb-1">Required columns:</p>
+    <code class="small">{{ required|join(', ') }}</code>
+    <p class="small text-muted mt-2 mb-0">Max 5 MB. An uploaded dataset never replaces the live model automatically: you must run a trial training and then activate it.</p>
+  </div></div></div>
+  <div class="col-lg-7"><div class="card h-100"><div class="card-header">Current production model</div><div class="card-body">
+  {% if metrics %}
+    <p class="mb-2">Best model: <strong>{{ metrics.best_model }}</strong> &middot; trained {{ metrics.trained_at }} on <code>{{ metrics.dataset }}</code> ({{ metrics.rows_used }} rows)</p>
+    <div class="table-responsive"><table class="table table-sm mb-0"><thead><tr><th>Model</th><th>MAE</th><th>MSE</th><th>RMSE</th><th>R²</th><th>CV R²</th></tr></thead><tbody>
+    {% for r in metrics.results %}<tr class="{{ 'table-success' if r.model == metrics.best_model }}"><td>{{ r.model }}</td><td>{{ r.mae }}</td><td>{{ r.mse }}</td><td>{{ r.rmse }}</td><td>{{ r.r2 }}</td><td>{{ r.cv_r2_mean }} ± {{ r.cv_r2_std }}</td></tr>{% endfor %}
+    </tbody></table></div>
+  {% else %}<p class="text-muted mb-0">No metrics found. Run <code>python -m ml.train_model</code> in the terminal.</p>{% endif %}
+  </div></div></div>
+  <div class="col-12"><div class="card"><div class="card-header">Uploaded datasets</div><div class="table-responsive"><table class="table align-middle mb-0">
+  <thead><tr><th>File</th><th>Rows</th><th>Status</th><th>Uploaded</th><th></th></tr></thead><tbody>
+  {% for d in items %}<tr><td>{{ d.original_name }}</td><td>{{ d.row_count }}</td>
+    <td><span class="badge text-bg-{{ {'invalid':'danger','validated':'info','activated':'success'}.get(d.status,'secondary') }}">{{ d.status }}</span></td>
+    <td>{{ d.created_at.strftime('%d %b %Y %H:%M') }}</td>
+    <td class="text-end text-nowrap"><a class="btn btn-sm btn-outline-primary" href="{{ url_for('admin.dataset_detail', dataset_id=d.id) }}">Open</a>
+    <form class="d-inline" method="post" action="{{ url_for('admin.dataset_delete', dataset_id=d.id) }}" onsubmit="return confirm('Delete this dataset?')">{{ csrf_field() }}<button class="btn btn-sm btn-outline-danger">Delete</button></form></td></tr>
+  {% else %}<tr><td colspan="5" class="text-center text-muted py-4">No datasets uploaded yet.</td></tr>{% endfor %}
+  </tbody></table></div></div></div>
+</div>
+{% endblock %}

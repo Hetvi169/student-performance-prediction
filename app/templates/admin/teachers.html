@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import csrf_field %}
+{% block title %}Teachers{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center"><h3 class="page-title">Teacher Management</h3>
+  <a class="btn btn-primary" href="{{ url_for('admin.teacher_add') }}"><i class="bi bi-plus-lg"></i> Add teacher</a></div>
+<div class="card"><div class="table-responsive"><table class="table table-hover align-middle mb-0">
+<thead><tr><th>Name</th><th>Username</th><th>Employee code</th><th>Department</th><th>Subjects</th><th>Classes</th><th>Status</th><th class="text-end">Actions</th></tr></thead><tbody>
+{% for t in teachers %}<tr>
+  <td>{{ t.user.full_name }}<br><small class="text-muted">{{ t.user.email }}</small></td><td>{{ t.user.username }}</td>
+  <td>{{ t.employee_code }}</td><td>{{ t.department }}</td>
+  <td>{{ t.subjects|map(attribute='name')|join(', ') or '-' }}</td>
+  <td>{{ t.classes|map(attribute='label')|join(', ') or '-' }}</td>
+  <td>{% if t.user.is_approved %}<span class="badge text-bg-success">Approved</span>{% else %}<span class="badge text-bg-warning">Pending</span>{% endif %}</td>
+  <td class="text-end text-nowrap">
+    <form method="post" action="{{ url_for('admin.teacher_approve', teacher_id=t.id) }}" class="d-inline">{{ csrf_field() }}
+      <button class="btn btn-sm btn-outline-success">{{ 'Suspend' if t.user.is_approved else 'Approve' }}</button></form>
+    <a class="btn btn-sm btn-outline-primary" href="{{ url_for('admin.teacher_edit', teacher_id=t.id) }}">Edit</a>
+    <form method="post" action="{{ url_for('admin.teacher_delete', teacher_id=t.id) }}" class="d-inline" onsubmit="return confirm('Delete this teacher?')">{{ csrf_field() }}
+      <button class="btn btn-sm btn-outline-danger">Delete</button></form></td></tr>
+{% else %}<tr><td colspan="8" class="text-center text-muted py-4">No teachers yet.</td></tr>{% endfor %}
+</tbody></table></div></div>
+{% endblock %}

@@ -1,0 +1,42 @@
+{% macro csrf_field() %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endmacro %}
+
+{% macro badge(category, badges) %}<span class="badge text-bg-{{ badges.get(category, 'secondary') }}">{{ category }}</span>{% endmacro %}
+
+{% macro estimate_note() %}
+<div class="estimate-note"><i class="bi bi-info-circle"></i> <strong>ML-based estimate.</strong>
+Predicted marks are statistical estimates from past data, not guaranteed examination results.</div>
+{% endmacro %}
+
+{% macro numeric_fields(meta, values, include_optional=false, optional_meta=none) %}
+<div class="row g-3">
+  {% for name, m in meta.items() %}
+  <div class="col-md-6">
+    <label class="form-label" for="{{ name }}">{{ m[0] }}</label>
+    <input type="number" class="form-control" id="{{ name }}" name="{{ name }}" min="{{ m[1] }}" max="{{ m[2] }}"
+           step="{{ m[3] }}" value="{{ values.get(name, '') if values.get(name) is not none else '' }}" required>
+  </div>
+  {% endfor %}
+  {% if include_optional and optional_meta %}
+  {% for name, m in optional_meta.items() %}
+  <div class="col-md-6">
+    <label class="form-label" for="{{ name }}">{{ m[0] }}</label>
+    <input type="number" class="form-control" id="{{ name }}" name="{{ name }}" min="{{ m[1] }}" max="{{ m[2] }}"
+           step="{{ m[3] }}" value="{{ values.get(name, '') if values.get(name) is not none else '' }}">
+  </div>
+  {% endfor %}
+  {% endif %}
+</div>
+{% endmacro %}
+
+{% macro pager(pagination, endpoint, args) %}
+{% if pagination.pages > 1 %}
+<nav class="mt-3 no-print"><ul class="pagination pagination-sm mb-0">
+  {% for p in pagination.iter_pages(left_edge=1, right_edge=1, left_current=2, right_current=2) %}
+    {% if p %}
+      <li class="page-item {{ 'active' if p == pagination.page }}">
+        <a class="page-link" href="{{ url_for(endpoint, **dict(args, page=p)) }}">{{ p }}</a></li>
+    {% else %}<li class="page-item disabled"><span class="page-link">…</span></li>{% endif %}
+  {% endfor %}
+</ul></nav>
+{% endif %}
+{% endmacro %}

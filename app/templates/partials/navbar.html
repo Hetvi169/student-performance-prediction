@@ -1,0 +1,16 @@
+<header class="topbar no-print">
+  <div class="d-flex align-items-center gap-2">
+    <button class="btn btn-outline-secondary d-lg-none" type="button" data-bs-toggle="offcanvas"
+            data-bs-target="#mobileSidebar" aria-label="Menu"><i class="bi bi-list"></i></button>
+    <span class="fw-semibold d-none d-sm-inline">{% block topbar_title %}Student Performance Prediction System{% endblock %}</span>
+  </div>
+  <div class="d-flex align-items-center gap-3">
+    <button type="button" class="btn btn-outline-secondary theme-toggle" aria-label="Toggle light and dark mode" title="Toggle light / dark mode"><i class="bi bi-moon-stars-fill"></i></button>
+    <span class="text-end small lh-sm"><strong>{{ current_user.full_name }}</strong><br>
+      <span class="badge text-bg-secondary text-capitalize">{{ current_user.role }}</span></span>
+    <form method="post" action="{{ url_for('auth.logout') }}" class="m-0">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button class="btn btn-outline-danger btn-sm" type="submit"><i class="bi bi-box-arrow-right"></i> Logout</button>
+    </form>
+  </div>
+</header>

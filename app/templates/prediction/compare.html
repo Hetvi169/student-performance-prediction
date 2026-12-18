@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import badge %}
+{% block title %}Compare Predictions{% endblock %}
+{% block content %}
+<h3 class="page-title">Compare Predictions - {{ a.student.full_name }}</h3>
+<div class="card"><div class="table-responsive"><table class="table align-middle mb-0">
+<thead><tr><th>Indicator</th><th>{{ a.created_at.strftime('%d %b %Y %H:%M') }} (earlier)</th><th>{{ b.created_at.strftime('%d %b %Y %H:%M') }} (later)</th><th>Change</th></tr></thead><tbody>
+{% for f, x, y in rows %}<tr><td>{{ FIELD_META[f][0] }}</td><td>{{ x }}</td><td>{{ y }}</td>
+<td class="{{ 'text-success' if y > x else 'text-danger' if y < x else 'text-muted' }}">{{ '%+.1f'|format(y - x) }}</td></tr>{% endfor %}
+<tr class="table-light fw-bold"><td>Predicted marks (estimate)</td><td>{{ '%.1f'|format(a.predicted_marks) }} {{ badge(a.category, CATEGORY_BADGE) }}</td>
+<td>{{ '%.1f'|format(b.predicted_marks) }} {{ badge(b.category, CATEGORY_BADGE) }}</td>
+<td class="{{ 'text-success' if b.predicted_marks > a.predicted_marks else 'text-danger' if b.predicted_marks < a.predicted_marks else 'text-muted' }}">{{ '%+.1f'|format(b.predicted_marks - a.predicted_marks) }}</td></tr>
+</tbody></table></div></div>
+<a class="btn btn-outline-secondary mt-3" href="{{ url_for('prediction.history') }}">Back to history</a>
+{% endblock %}

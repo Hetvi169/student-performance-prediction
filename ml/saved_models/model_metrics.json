@@ -1,0 +1,49 @@
+{
+  "trained_at": "2026-12-16 21:05:01",
+  "dataset": "student_performance.csv",
+  "rows_raw": 600,
+  "rows_used": 600,
+  "train_rows": 480,
+  "test_rows": 120,
+  "features": [
+    "attendance_percentage",
+    "previous_semester_percentage",
+    "internal_marks",
+    "assignment_marks",
+    "practical_marks",
+    "study_hours_per_day",
+    "assignments_completed",
+    "previous_exam_marks"
+  ],
+  "results": [
+    {
+      "mae": 3.0728,
+      "mse": 15.9454,
+      "rmse": 3.9932,
+      "r2": 0.8308,
+      "model": "Linear Regression",
+      "cv_r2_mean": 0.8323,
+      "cv_r2_std": 0.0283
+    },
+    {
+      "mae": 4.6953,
+      "mse": 33.1893,
+      "rmse": 5.761,
+      "r2": 0.6478,
+      "model": "Decision Tree",
+      "cv_r2_mean": 0.6518,
+      "cv_r2_std": 0.0525
+    },
+    {
+      "mae": 3.1808,
+      "mse": 16.4912,
+      "rmse": 4.0609,
+      "r2": 0.825,
+      "model": "Random Forest",
+      "cv_r2_mean": 0.7881,
+      "cv_r2_std": 0.0466
+    }
+  ],
+  "best_model": "Linear Regression",
+  "saved": true
+}

@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 700" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Student desk with laptop, books and graduation cap">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#dbeafe"/><stop offset="1" stop-color="#bfdbfe"/>
+    </linearGradient>
+    <linearGradient id="desk" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d29a5f"/><stop offset="1" stop-color="#a96f35"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#93c5fd"/><stop offset="0.55" stop-color="#3b82f6"/><stop offset="1" stop-color="#1d4ed8"/>
+    </linearGradient>
+    <radialGradient id="bulbGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.95"/><stop offset="0.45" stop-color="#fef3c7" stop-opacity="0.55"/><stop offset="1" stop-color="#fef3c7" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft3" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#0b0729" flood-opacity="0.30"/>
+    </filter>
+  </defs>
+
+  <!-- wall + window light (left) -->
+  <rect width="1600" height="700" fill="url(#wall)"/>
+  <rect x="60" y="40" width="300" height="340" rx="14" fill="#ffffff" opacity="0.55"/>
+  <rect x="60" y="40" width="300" height="340" rx="14" fill="none" stroke="#ffffff" stroke-opacity="0.8" stroke-width="6"/>
+  <line x1="210" y1="40" x2="210" y2="380" stroke="#ffffff" stroke-opacity="0.8" stroke-width="6"/>
+  <line x1="60" y1="210" x2="360" y2="210" stroke="#ffffff" stroke-opacity="0.8" stroke-width="6"/>
+  <!-- shelf right background -->
+  <g opacity="0.75">
+    <rect x="1080" y="180" width="470" height="18" rx="6" fill="#b45309" opacity="0.55"/>
+    <rect x="1110" y="120" width="34" height="60" rx="4" fill="#3b82f6"/>
+    <rect x="1150" y="112" width="30" height="68" rx="4" fill="#f59e0b"/>
+    <rect x="1186" y="126" width="28" height="54" rx="4" fill="#14b8a6"/>
+    <rect x="1330" y="118" width="64" height="62" rx="8" fill="#ffffff"/>
+    <circle cx="1362" cy="146" r="15" fill="#fbbf24"/>
+    <rect x="1430" y="128" width="26" height="52" rx="4" fill="#7c3aed"/>
+  </g>
+  <!-- plant left -->
+  <g>
+    <ellipse cx="150" cy="480" rx="52" ry="10" fill="#000" opacity="0.12"/>
+    <path d="M118 430 L128 478 L172 478 L182 430 Z" fill="#ffffff"/>
+    <path d="M150 432 Q120 396 92 392 Q118 428 146 440 Z" fill="#22c55e"/>
+    <path d="M152 430 Q186 396 214 394 Q190 430 158 442 Z" fill="#16a34a"/>
+    <path d="M150 430 Q146 392 128 372 Q162 386 160 430 Z" fill="#4ade80"/>
+    <path d="M152 430 Q172 398 196 390 Q196 424 162 440 Z" fill="#22c55e"/>
+  </g>
+
+  <!-- desk -->
+  <rect x="0" y="540" width="1600" height="160" fill="url(#desk)"/>
+  <rect x="0" y="540" width="1600" height="10" fill="#ffffff" opacity="0.25"/>
+  <path d="M0 590 Q400 578 800 590 T1600 588" stroke="#92400e" stroke-opacity="0.25" stroke-width="3" fill="none"/>
+  <path d="M0 640 Q500 628 1000 640 T1600 638" stroke="#92400e" stroke-opacity="0.2" stroke-width="3" fill="none"/>
+
+  <!-- books stack + graduation cap (left) -->
+  <g filter="url(#soft3)">
+    <ellipse cx="330" cy="552" rx="170" ry="14" fill="#000" opacity="0.18"/>
+    <rect x="190" y="492" width="280" height="52" rx="8" fill="#f8fafc"/>
+    <rect x="190" y="492" width="280" height="14" rx="7" fill="#1e3a5f"/>
+    <rect x="208" y="450" width="244" height="46" rx="8" fill="#f1f5f9"/>
+    <rect x="208" y="450" width="244" height="13" rx="6" fill="#1e3a5f"/>
+    <!-- cap -->
+    <path d="M150 412 L330 356 L510 412 L330 468 Z" fill="#172554"/>
+    <path d="M238 438 L238 486 Q330 514 422 486 L422 438 L330 468 Z" fill="#1e3a8a"/>
+    <rect x="498" y="412" width="6" height="58" rx="3" fill="#f59e0b"/>
+    <path d="M501 470 L486 512 L492 512 L501 492 L510 512 L516 512 Z" fill="#fbbf24"/>
+    <circle cx="501" cy="412" r="9" fill="#f59e0b"/>
+  </g>
+
+  <!-- notebook + pen (bottom-left) -->
+  <g filter="url(#soft3)">
+    <path d="M30 610 L430 592 L470 668 L70 690 Z" fill="#ffffff"/>
+    <path d="M60 614 L440 598" stroke="#cbd5e1" stroke-width="3"/>
+    <path d="M66 634 L446 618 M72 654 L452 638" stroke="#e2e8f0" stroke-width="3"/>
+    <g stroke="#64748b" stroke-width="4" stroke-linecap="round">
+      <path d="M48 606 l-8 14 M88 602 l-8 14 M128 599 l-8 14 M168 596 l-8 14 M208 593 l-8 14 M248 591 l-8 14 M288 589 l-8 14 M328 587 l-8 14"/>
+    </g>
+    <rect x="230" y="624" width="150" height="13" rx="6" fill="#0f172a" transform="rotate(-3 305 630)"/>
+    <path d="M380 620 L402 616 L400 630 Z" fill="#f59e0b" transform="rotate(-3 390 623)"/>
+  </g>
+
+  <!-- laptop (right) -->
+  <g filter="url(#soft3)">
+    <ellipse cx="1150" cy="590" rx="330" ry="18" fill="#000" opacity="0.20"/>
+    <path d="M880 300 L1360 278 L1420 540 L940 562 Z" fill="#334155"/>
+    <path d="M898 314 L1342 294 L1390 522 L946 542 Z" fill="url(#screen)"/>
+    <path d="M940 560 L1420 538 L1480 586 L990 606 Z" fill="#475569"/>
+    <path d="M1000 588 L1400 568 L1430 584 L1030 603 Z" fill="#1e293b"/>
+    <g fill="#334155">
+      <rect x="1040" y="580" width="34" height="8" rx="3"/><rect x="1084" y="577" width="34" height="8" rx="3"/><rect x="1128" y="574" width="34" height="8" rx="3"/><rect x="1172" y="571" width="34" height="8" rx="3"/>
+    </g>
+    <rect x="1180" y="584" width="110" height="10" rx="5" fill="#64748b"/>
+  </g>
+
+  <!-- plant in pot (right) -->
+  <g filter="url(#soft3)">
+    <ellipse cx="1520" cy="560" rx="66" ry="10" fill="#000" opacity="0.18"/>
+    <path d="M1478 500 L1490 556 L1552 556 L1562 500 Z" fill="#ffffff"/>
+    <path d="M1520 502 Q1488 462 1458 456 Q1486 498 1516 512 Z" fill="#22c55e"/>
+    <path d="M1522 500 Q1556 462 1586 458 Q1560 498 1528 514 Z" fill="#16a34a"/>
+    <path d="M1520 500 Q1514 456 1494 434 Q1532 450 1532 500 Z" fill="#4ade80"/>
+    <path d="M1522 500 Q1536 462 1562 450 Q1564 488 1530 510 Z" fill="#22c55e"/>
+  </g>
+
+  <!-- glowing icons + dashed orbit -->
+  <path d="M520 300 Q760 170 1020 250 Q1220 300 1330 240" fill="none" stroke="#ffffff" stroke-opacity="0.85" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round"/>
+  <path d="M560 330 Q900 420 1300 300" fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round"/>
+
+  <!-- chart icon -->
+  <g filter="url(#soft3)">
+    <animateTransform attributeName="transform" type="translate" values="0 0;0 -10;0 0" dur="5s" repeatCount="indefinite"/>
+    <circle cx="520" cy="300" r="46" fill="#ffffff" opacity="0.92"/>
+    <rect x="496" y="306" width="11" height="22" rx="3" fill="#38bdf8"/>
+    <rect x="514" y="296" width="11" height="32" rx="3" fill="#818cf8"/>
+    <rect x="532" y="284" width="11" height="44" rx="3" fill="#312e81"/>
+    <path d="M494 292 L514 282 L533 288 L546 272" stroke="#f59e0b" stroke-width="4" fill="none" stroke-linecap="round"/>
+  </g>
+  <!-- bulb icon -->
+  <g filter="url(#soft3)">
+    <animateTransform attributeName="transform" type="translate" values="0 0;0 -13;0 0" dur="6s" repeatCount="indefinite"/>
+    <circle cx="780" cy="230" r="86" fill="url(#bulbGlow)"/>
+    <circle cx="780" cy="230" r="52" fill="#ffffff" opacity="0.95"/>
+    <path d="M780 196 Q802 216 800 240 Q799 252 792 258 L790 268 L770 268 L768 258 Q761 252 760 240 Q758 216 780 196 Z" fill="#fbbf24"/>
+    <path d="M770 258 Q780 266 790 258" stroke="#f59e0b" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <rect x="768" y="270" width="24" height="7" rx="3.5" fill="#94a3b8"/>
+    <rect x="771" y="280" width="18" height="6" rx="3" fill="#94a3b8"/>
+  </g>
+  <!-- open book icon -->
+  <g filter="url(#soft3)">
+    <animateTransform attributeName="transform" type="translate" values="0 0;0 -9;0 0" dur="5.6s" repeatCount="indefinite"/>
+    <path d="M1020 310 L950 292 L950 356 L1020 372 Z" fill="#ffffff"/>
+    <path d="M1020 310 L1090 292 L1090 356 L1020 372 Z" fill="#e8eefc"/>
+    <path d="M1020 310 L1020 372" stroke="#c7d2fe" stroke-width="3"/>
+    <path d="M962 306 L1008 316 M962 320 L1008 330 M962 334 L1008 344 M1032 316 L1078 306 M1032 330 L1078 320 M1032 344 L1078 334" stroke="#93a5d8" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <!-- target icon -->
+  <g filter="url(#soft3)">
+    <animateTransform attributeName="transform" type="translate" values="0 0;0 -12;0 0" dur="6.4s" repeatCount="indefinite"/>
+    <circle cx="1190" cy="235" r="44" fill="#ffffff" opacity="0.95"/>
+    <circle cx="1190" cy="235" r="27" fill="none" stroke="#3b82f6" stroke-width="7"/>
+    <circle cx="1190" cy="235" r="12" fill="#f59e0b"/>
+    <path d="M1190 235 L1222 203" stroke="#312e81" stroke-width="5" stroke-linecap="round"/>
+    <path d="M1222 203 L1208 205 M1222 203 L1220 217" stroke="#312e81" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <!-- award icon -->
+  <g filter="url(#soft3)">
+    <animateTransform attributeName="transform" type="translate" values="0 0;0 -10;0 0" dur="5.8s" repeatCount="indefinite"/>
+    <circle cx="1330" cy="330" r="42" fill="#ffffff" opacity="0.95"/>
+    <circle cx="1330" cy="322" r="19" fill="#fbbf24"/>
+    <path d="M1322 338 L1312 368 L1330 358 L1348 368 L1338 338 Z" fill="#f59e0b"/>
+    <text x="1330" y="330" font-family="'Segoe UI',sans-serif" font-size="15" font-weight="800" fill="#92400e" text-anchor="middle">1</text>
+  </g>
+</svg>

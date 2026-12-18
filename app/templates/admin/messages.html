@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import csrf_field, pager %}
+{% block title %}Contact Messages{% endblock %}
+{% block content %}
+<h3 class="page-title">Contact Messages <span class="badge text-bg-primary">{{ unread }} unread</span></h3>
+{% for m in pagination.items %}
+<div class="card mb-3 {{ '' if m.is_read else 'border-start border-4 border-primary' }}"><div class="card-body">
+  <div class="d-flex justify-content-between flex-wrap gap-2">
+    <div><strong>{{ m.subject }}</strong> {% if not m.is_read %}<span class="badge text-bg-primary">New</span>{% endif %}<br>
+      <small class="text-muted">{{ m.name }} &lt;<a href="mailto:{{ m.email }}">{{ m.email }}</a>&gt; &middot; {{ m.created_at.strftime('%d %b %Y %H:%M') }}</small></div>
+    <div class="d-flex gap-2 align-self-start">
+      <form method="post" action="{{ url_for('admin.message_read', message_id=m.id) }}">{{ csrf_field() }}<button class="btn btn-sm btn-outline-secondary">Mark {{ 'unread' if m.is_read else 'read' }}</button></form>
+      <form method="post" action="{{ url_for('admin.message_delete', message_id=m.id) }}" onsubmit="return confirm('Delete this message?')">{{ csrf_field() }}<button class="btn btn-sm btn-outline-danger">Delete</button></form></div>
+  </div>
+  <p class="mt-3 mb-0" style="white-space:pre-wrap">{{ m.message }}</p>
+</div></div>
+{% else %}<div class="card"><div class="card-body text-center text-muted py-5">No messages yet.</div></div>{% endfor %}
+{{ pager(pagination, 'admin.messages', request.args.to_dict()) }}
+{% endblock %}
